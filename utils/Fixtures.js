@@ -16,7 +16,7 @@ exports.customTest= base.test.extend({
         await email.fill("priyankaindulkar032@gmail.com");
         await pwd.fill("Priyanka@6176");
         await loginBtn.click();
-        await page.waitForLoadState('networkidle');
+       // await page.waitForLoadState('networkidle');
 
         await use(page);
       //tear down

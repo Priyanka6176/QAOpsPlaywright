@@ -15,10 +15,9 @@ const loginResponse=await apiContext.post("https://rahulshettyacademy.com/api/ec
     data:loginPayload
 })
  await expect(loginResponse.ok()).toBeTruthy();
- await loginResponse.json();
  const loginResponseJson=await loginResponse.json();
  token= loginResponseJson.token;
- console.log(token);
+ console.log("Token exists:", !!token);
 
 const orderResponse= await apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",{
  data: orderPayload,
@@ -38,8 +37,12 @@ const orderResponseJson = await orderResponse.json();
 test('@API Verify that Order is displayed in History page Once order is created', async ({page})=>
 {
 
-await page.goto("https://rahulshettyacademy.com/client");
+await page.addInitScript((token) => {
+    window.localStorage.setItem('token', token);
+}, token);
 
+await page.goto("https://rahulshettyacademy.com/client");
+console.log(await page.evaluate(() => localStorage.getItem('token')));
 
 await page.locator("button[routerLink*='myorders']").click();
 await page.locator("tbody").waitFor();

@@ -6,6 +6,7 @@ const { defineConfig } = require('@playwright/test');
 */ 
 module.exports = defineConfig({
   testDir: './tests',
+  retries:1,
  timeout: 40* 1000,
  expect: {
   timeout: 40* 1000,

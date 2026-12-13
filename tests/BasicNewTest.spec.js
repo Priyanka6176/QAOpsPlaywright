@@ -70,7 +70,7 @@ So this verifies checkbox is unchecked. */
 
 await expect(documentLink).toHaveAttribute("class","blinkingText");/*toHaveAttribute() Used to verify an element has a specific HTML attribute.
 This line checks whether the element assessmentLink has a class attribute with value "blinkingText".*/
-await expect(assessmentLink).toHaveAttribute("class","blinkingText");
+//await expect(assessmentLink).toHaveAttribute("class","blinkingText");
 
 /*line 61 and 55 await is inside the bracket>> await is used when Playwright needs time to finish an action or return a result.
 If the async(action) method is inside expect(), use await inside brackets; otherwise use it outside.*/

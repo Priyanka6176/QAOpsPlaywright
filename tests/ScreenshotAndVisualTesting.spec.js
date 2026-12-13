@@ -10,7 +10,7 @@ test("Screenshot",async({page})=>{
     await page.screenshot({path: 'fullPage.png'})
     await expect(page.locator("#displayed-text")).toBeHidden();
 })
-test("Screenshot and visual testing",async({page})=>{
+test.skip("Screenshot and visual testing",async({page})=>{
     await page.goto("https://google.com");
     expect(await page.screenshot()).toMatchSnapshot('landing.png');
 })

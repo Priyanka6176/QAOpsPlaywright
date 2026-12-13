@@ -9,7 +9,7 @@ test('Network Request Intercept', async({page})=>{
     await page.locator("#userEmail").fill("anshikaw@gmail.com");
     await page.locator("#userPassword").fill("Learning@830$3mK3");
     await page.locator("[value='Login']").click();
-    await page.waitForLoadState('networkidle');
+    //await page.waitForLoadState('networkidle');
     await page.locator(".card-body b").first().waitFor();
  
     await page.locator("button[routerlink*='myorders']").click();
